@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجاسوس والمهمة السرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #F7F6F2;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EFECE6;
+      --text-primary: #2D3134;
+      --text-secondary: #687076;
+      --accent-teal: #2E7D77;
+      --accent-teal-hover: #256661;
+      --accent-teal-soft: #E6F2F1;
+      --accent-coral: #C96452;
+      --accent-coral-soft: #FBECE9;
+      --accent-amber: #C48A3A;
+      --accent-amber-soft: #FBF4E8;
+      --border-light: #E4E1D9;
+      --shadow-soft: 0 8px 24px rgba(45, 49, 52, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 16px 40px;
+      line-height: 1.6;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .brand-title h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-title span {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      font-weight: 700;
+    }
+
+    /* Inputs & Buttons */
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent-teal);
+      background: #FFFFFF;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-teal);
+      color: #FFFFFF;
+      width: 100%;
+      padding: 14px;
+      font-size: 1.05rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-teal-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: #E5E1D8;
+    }
+
+    .btn-coral {
+      background: var(--accent-coral);
+      color: #FFFFFF;
+      width: 100%;
+      padding: 14px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border-light);
+      color: var(--text-secondary);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+    }
+
+    /* Player Chips */
+    .players-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 44px;
+    }
+
+    .player-chip {
+      background: var(--bg-main);
+      border: 1px solid var(--border-light);
+      padding: 6px 12px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .player-chip button {
+      background: none;
+      border: none;
+      color: var(--accent-coral);
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .option-box {
+      background: var(--bg-main);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .option-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      flex: 1;
+      padding: 7px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill-btn.active {
+      background: var(--accent-teal);
+      color: #FFFFFF;
+      border-color: var(--accent-teal);
+    }
+
+    /* Categories */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .cat-btn {
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .cat-btn.active {
+      background: var(--accent-teal-soft);
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+    }
+
+    /* Pass & Play Reveal Card */
+    .reveal-box {
+      text-align: center;
+      padding: 28px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-main);
+      border: 1.5px dashed var(--border-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .player-turn-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-teal);
+    }
+
+    .role-reveal-card {
+      width: 100%;
+      padding: 24px 16px;
+      border-radius: var(--radius-md);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .role-citizen {
+      background: var(--accent-teal-soft);
+      border: 1.5px solid #B8DCD9;
+      color: var(--accent-teal);
+    }
+
+    .role-spy {
+      background: var(--accent-coral-soft);
+      border: 1.5px solid #ECC2BA;
+      color: var(--accent-coral);
+    }
+
+    .secret-word {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin: 8px 0;
+      color: var(--text-primary);
+    }
+
+    /* Timer & Discussion */
+    .timer-display {
+      text-align: center;
+      padding: 20px;
+      background: var(--bg-main);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+    }
+
+    .timer-clock {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent-teal);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .timer-clock.warning {
+      color: var(--accent-coral);
+    }
+
+    .question-box {
+      background: var(--accent-amber-soft);
+      border: 1px solid #EEDBBF;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .question-box p {
+      font-weight: 700;
+      color: #7D551E;
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+
+    /* Voting Grid */
+    .vote-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .vote-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-main);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .vote-card:hover {
+      border-color: var(--accent-coral);
+      background: var(--accent-coral-soft);
+    }
+
+    .vote-card.selected {
+      background: var(--accent-coral);
+      color: #FFFFFF;
+      border-color: var(--accent-coral);
+    }
+
+    /* Guess Grid */
+    .guess-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .guess-btn {
+      padding: 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-main);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .guess-btn:hover {
+      background: var(--accent-teal-soft);
+      border-color: var(--accent-teal);
+    }
+
+    /* Scoreboard */
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg-main);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .score-points {
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.88rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 49, 52, 0.35);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .helper-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🕵️</div>
+        <div class="brand-title">
+          <h1>الجاسوس والمهمة السرية</h1>
+          <span>لعبة جماعية هادئة للمتصفح</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="soundToggleBtn" title="تفعيل/كتم الصوت">🔊</button>
+        <button class="icon-btn" id="scoresModalBtn" title="لوحة النقاط">🏆</button>
+        <button class="icon-btn" id="rulesModalBtn" title="طريقة اللعب">❔</button>
+      </div>
+    </header>
+
+    <!-- Screen 1: Setup -->
+    <section id="setupScreen" class="screen active">
+      <div class="card">
+        <div class="section-title">
+          <span>👥 اللاعبون المشاركون</span>
+          <span class="badge" id="playerCountBadge">4 لاعبين</span>
+        </div>
+
+        <div class="input-row">
+          <input type="text" id="playerNameInput" placeholder="اكتب اسم اللاعب..." maxlength="18" />
+          <button class="btn btn-secondary" id="addPlayerBtn">إضافة</button>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <span class="helper-text">الحد الأدنى 3 لاعبين والحد الأقصى 12</span>
+          <button class="btn btn-outline" id="quickFillBtn">+ أسماء سريعة</button>
+        </div>
+
+        <div class="players-list" id="playersList"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">⚙️ إعدادات الجولة</div>
+        <div class="options-grid">
+          <div class="option-box">
+            <span class="option-label">عدد الجواسيس</span>
+            <div class="pill-group" id="spyCountGroup">
+              <button class="pill-btn active" data-val="1">1 جاسوس</button>
+              <button class="pill-btn" data-val="2">2 جاسوس</button>
+            </div>
+          </div>
+          <div class="option-box">
+            <span class="option-label">مدة النقاش (دقائق)</span>
+            <div class="pill-group" id="durationGroup">
+              <button class="pill-btn" data-val="180">3 د</button>
+              <button class="pill-btn active" data-val="300">5 د</button>
+              <button class="pill-btn" data-val="420">7 د</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">📂 اختر تصنيف الكلمات</div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+
+      <button class="btn btn-primary" id="startGameBtn">بدء توزيع الأدوار 🚀</button>
+    </section>
+
+    <!-- Screen 2: Pass & Play Role Reveal -->
+    <section id="revealScreen" class="screen">
+      <div class="card">
+        <div class="section-title">
+          <span>🔐 كشف الدور السري</span>
+          <span class="badge" id="revealProgressBadge">لاعب 1 من 4</span>
+        </div>
+
+        <div class="reveal-box">
+          <p class="helper-text">مرّر الجهاز إلى:</p>
+          <div class="player-turn-name" id="currentRevealName">أحمد</div>
+
+          <div id="hiddenStateBox" style="width: 100%; margin-top: 8px;">
+            <p class="helper-text" style="margin-bottom: 14px;">تأكد أن لا أحد ينظر إلى الشاشة غيرك</p>
+            <button class="btn btn-primary" id="showRoleBtn">👁️ اضغط لكشف دورك</button>
+          </div>
+
+          <div id="shownStateBox" style="display: none; width: 100%;">
+            <div id="roleCardContainer" class="role-reveal-card"></div>
+            <button class="btn btn-secondary" id="nextPlayerBtn" style="width: 100%; margin-top: 14px;">
+              تم الفهم، أخفِ البطاقة ✔️
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Discussion & Timer -->
+    <section id="discussionScreen" class="screen">
+      <div class="card">
+        <div class="section-title">
+          <span>💬 وقت الأسئلة والنقاش</span>
+          <span class="badge" id="activeCategoryBadge">الأماكن</span>
+        </div>
+
+        <div class="timer-display">
+          <div class="timer-clock" id="timerDisplay">05:00</div>
+          <p class="helper-text" id="starterPlayerText" style="margin-top: 8px;">يبدأ السؤال الأول: <strong>أحمد</strong></p>
+          <div style="display: flex; gap: 8px; justify-content: center; margin-top: 14px;">
+            <button class="btn btn-outline" id="pauseTimerBtn">⏸️ إيقاف مؤقت</button>
+            <button class="btn btn-outline" id="addMinuteBtn">+ 1 دقيقة</button>
+          </div>
+        </div>
+
+        <div class="question-box" style="margin-top: 14px;">
+          <span class="helper-text">💡 سؤال مقترح لكسر الجمود:</span>
+          <p id="suggestedQuestionText">كم مرة زرت هذا المكان أو تعاملت معه في حياتك؟</p>
+          <button class="btn btn-outline" id="newQuestionBtn" style="margin-top: 10px; background: #fff;">سؤال آخر 🔄</button>
+        </div>
+
+        <button class="btn btn-coral" id="goToVoteBtn" style="margin-top: 16px;">🗳️ الانتقال إلى التصويت</button>
+      </div>
+    </section>
+
+    <!-- Screen 4: Voting -->
+    <section id="voteScreen" class="screen">
+      <div class="card">
+        <div class="section-title">
+          <span>🗳️ من هو الجاسوس برأيكم؟</span>
+          <span class="badge">تصويت جماعي</span>
+        </div>
+        <p class="helper-text" style="margin-bottom: 14px;">اتفقوا أو صوّتوا على الشخص الأكثر إثارة للشك لكشف هويته:</p>
+
+        <div class="vote-grid" id="voteGrid"></div>
+
+        <button class="btn btn-coral" id="confirmVoteBtn" style="margin-top: 16px;" disabled>تأكيد الاتهام وكشف الحقيقة 🔍</button>
+      </div>
+    </section>
+
+    <!-- Screen 5: Spy Last Chance & Results -->
+    <section id="resultScreen" class="screen">
+      <div class="card" id="spyGuessCard" style="display: none;">
+        <div class="section-title">
+          <span>🎯 الفرصة الأخيرة للجاسوس!</span>
+          <span class="badge" style="background: var(--accent-coral-soft); color: var(--accent-coral);">إنقاذ الموقف</span>
+        </div>
+        <p class="helper-text" style="margin-bottom: 12px;" id="spyGuessPrompt">
+          تم كشف الجاسوس! لكن إذا استطاع تخمين الكلمة السرية الصحيحة من القائمة التالية، سيفوز بالجولة:
+        </p>
+        <div class="guess-grid" id="spyGuessGrid"></div>
+      </div>
+
+      <div class="card" id="finalSummaryCard" style="display: none;">
+        <div style="text-align: center; padding: 10px 0 18px;">
+          <div id="resultEmoji" style="font-size: 3rem;">🎉</div>
+          <h2 id="resultHeadline" style="font-size: 1.35rem; margin: 6px 0;">فاز المواطنون!</h2>
+          <p id="resultSubtext" class="helper-text"></p>
+        </div>
+
+        <div style="background: var(--bg-main); padding: 14px; border-radius: var(--radius-md); margin-bottom: 16px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+            <span class="helper-text">الكلمة السرية:</span>
+            <strong id="revealFinalWord" style="color: var(--accent-teal);"></strong>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span class="helper-text">الجاسوس الحقيقي:</span>
+            <strong id="revealFinalSpies" style="color: var(--accent-coral);"></strong>
+          </div>
+        </div>
+
+        <div class="section-title">🏆 النقاط التراكمية</div>
+        <div id="roundScoreboard"></div>
+
+        <div style="display: flex; gap: 10px; margin-top: 16px;">
+          <button class="btn btn-primary" id="playAgainBtn">جولة جديدة 🔄</button>
+          <button class="btn btn-secondary" id="backToSetupBtn">الإعدادات ⚙️</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="modal-backdrop" id="rulesModal">
+    <div class="modal-content">
+      <div class="section-title">
+        <span>📖 طريقة اللعب</span>
+        <button class="icon-btn" onclick="closeModal('rulesModal')">✕</button>
+      </div>
+      <ul style="padding-right: 18px; color: var(--text-secondary); font-size: 0.92rem; display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+        <li>يُمرّر الهاتف على كل لاعب ليعرف دوره سراً.</li>
+        <li>جميع اللاعبين يرون نفس <strong>الكلمة السرية</strong> باستثناء <strong>الجاسوس</strong>.</li>
+        <li>يسأل اللاعبون بعضهم أسئلة ذكية وغير مباشرة لكشف الجاسوس دون فضح الكلمة.</li>
+        <li>بعد انتهاء الوقت، يصوّت الجميع على المشتبه به.</li>
+        <li>إذا اكتُشف الجاسوس، تُمنح له فرصة أخيرة لتخمين الكلمة السرية وخطف الفوز!</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Scores Modal -->
+  <div class="modal-backdrop" id="scoresModal">
+    <div class="modal-content">
+      <div class="section-title">
+        <span>🏆 لوحة الصدارة</span>
+        <button class="icon-btn" onclick="closeModal('scoresModal')">✕</button>
+      </div>
+      <div id="modalScoreList" style="margin: 12px 0;"></div>
+      <button class="btn btn-outline" id="resetScoresBtn" style="width: 100%;">تصفير جميع النقاط</button>
+    </div>
+  </div>
+
+  <script>
+    // Sound Engine (Gentle Soft Tones via Web Audio API)
+    let soundEnabled = true;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playTone(freq = 520, duration = 0.12, type = 'sine') {
+      if (!soundEnabled) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    // Word Categories Data
+    const CATEGORIES = {
+      places: {
+        name: 'الأماكن',
+        icon: '📍',
+        words: ['المطار', 'المستشفى', 'المدرسة', 'المطعم', 'المكتبة', 'محطة القطار', 'الشاطئ', 'المتحف', 'الملعب', 'السينما', 'الفندق', 'الحديقة العامة', 'مركز التسوق', 'المخبز', 'محطة الوقود', 'الصيدلية']
+      },
+      food: {
+        name: 'المأكولات',
+        icon: '🍽️',
+        words: ['البيتزا', 'الشاورما', 'الكباب', 'البرياني', 'السوشي', 'البرغر', 'الفلافل', 'المعكرونة', 'الكنافة', 'الآيس كريم', 'القهوة العربية', 'الشاي', 'الدولمة', 'السمك المشوي', 'العدس', 'البطاطا المقلية']
+      },
+      sports: {
+        name: 'الرياضة',
+        icon: '⚽',
+        words: ['كرة القدم', 'كرة السلة', 'التنس', 'السباحة', 'الملاكمة', 'الجري', 'كرة الطائرة', 'الشطرنج', 'ركوب الدراجات', 'كمال الأجسام', 'التزلج', 'الجمباز', 'تنس الطاولة', 'الكاراتيه', 'الغولف', 'رمي السهام']
+      },
+      jobs: {
+        name: 'المهن',
+        icon: '💼',
+        words: ['الطبيب', 'المهندس', 'المعلم', 'الطيار', 'المبرمج', 'الصحفي', 'الطباخ', 'المصور', 'المحامي', 'رجل الإطفاء', 'النجار', 'الصيدلي', 'رائد الفضاء', 'المذيع', 'المصمم', 'سائق الإسعاف']
+      },
+      objects: {
+        name: 'أدوات وأشياء',
+        icon: '🎒',
+        words: ['الهاتف الذكي', 'الساعة الذكية', 'الكتاب', 'المفتاح', 'النظارة الشمسية', 'الكاميرا', 'الحقيبة', 'المظلة', 'سماعة الرأس', 'الحاسوب المحمول', 'المصباح', 'الوسادة', 'المرآة', 'القلم', 'الدراجة', 'البوصلة']
+      },
+      animals: {
+        name: 'الحيوانات',
+        icon: '🦁',
+        words: ['الأسد', 'الصقر', 'الدولفين', 'الحصان', 'الفيل', 'البطريق', 'الذئب', 'النمر', 'الزرافة', 'الأرنب', 'السلحفاة', 'البومة', 'القرش', 'الجمل', 'الكنغر', 'الباندا']
+      }
+    };
+
+    const SMART_QUESTIONS = [
+      'هل تحتاج إلى حجز مسبق أو تحضير خاص قبل التعامل معه؟',
+      'هل تفضّله في الصباح أم في المساء أكثر؟',
+      'كم مرة في الشهر تقريباً تصادفه في حياتك اليومية؟',
+      'هل يناسب الأطفال والكبار معاً أم فئة معينة؟',
+      'ما أول شعور يخطر ببالك عند ذكره؟',
+      'هل يرتبط هذا الشيء بالضوضاء أم بالهدوء؟',
+      'هل يمكن أن نجده في كل مدينة بسهولة؟',
+      'هل يرتبط بموسم أو وقت معين من السنة؟',
+      'لو وصفته بلون واحد فقط، ماذا سيكون؟',
+      'هل تكلفته المادية عادة مرتفعة أم في متناول الجميع؟'
+    ];
+
+    const QUICK_NAMES = ['علي', 'محمد', 'أحمد', 'يوسف', 'عمر', 'حسن', 'مصطفى', 'زينب', 'مريم', 'سارة', 'نور', 'كريم'];
+
+    // Game State
+    let state = {
+      players: ['علي', 'محمد', 'أحمد', 'يوسف'],
+      scores: { 'علي': 0, 'محمد': 0, 'أحمد': 0, 'يوسف': 0 },
+      spyCount: 1,
+      duration: 300,
+      selectedCategory: 'places',
+      secretWord: '',
+      spies: [],
+      revealIndex: 0,
+      timerLeft: 300,
+      timerInterval: null,
+      isPaused: false,
+      selectedSuspect: null
+    };
+
+    // DOM Elements
+    const playersListEl = document.getElementById('playersList');
+    const playerNameInput = document.getElementById('playerNameInput');
+    const playerCountBadge = document.getElementById('playerCountBadge');
+    const categoriesGridEl = document.getElementById('categoriesGrid');
+
+    // Initialize UI
+    function init() {
+      renderPlayers();
+      renderCategories();
+      setupEventListeners();
+    }
+
+    function renderPlayers() {
+      playersListEl.innerHTML = '';
+      state.players.forEach((name, idx) => {
+        if (state.scores[name] === undefined) state.scores[name] = 0;
+        const chip = document.createElement('div');
+        chip.className = 'player-chip';
+        chip.innerHTML = `
+          <span>${name}</span>
+          <button onclick="removePlayer(${idx})" title="حذف">×</button>
+        `;
+        playersListEl.appendChild(chip);
+      });
+      playerCountBadge.textContent = `${state.players.length} لاعبين`;
+
+      // Adjust spy count if players < 5
+      if (state.players.length < 5 && state.spyCount === 2) {
+        state.spyCount = 1;
+        updatePillSelection('spyCountGroup', '1');
+      }
+    }
+
+    function addPlayer(name) {
+      const cleanName = name.trim();
+      if (!cleanName) return;
+      if (state.players.length >= 12) {
+        alert('الحد الأقصى هو 12 لاعباً.');
+        return;
+      }
+      if (state.players.includes(cleanName)) {
+        alert('هذا الاسم موجود بالفعل!');
+        return;
+      }
+      state.players.push(cleanName);
+      state.scores[cleanName] = state.scores[cleanName] || 0;
+      playerNameInput.value = '';
+      playTone(600, 0.08);
+      renderPlayers();
+    }
+
+    window.removePlayer = function(index) {
+      if (state.players.length <= 3) {
+        alert('يجب أن يكون هناك 3 لاعبين على الأقل.');
+        return;
+      }
+      state.players.splice(index, 1);
+      playTone(380, 0.08);
+      renderPlayers();
+    };
+
+    function renderCategories() {
+      categoriesGridEl.innerHTML = '';
+      Object.entries(CATEGORIES).forEach(([key, cat]) => {
+        const btn = document.createElement('button');
+        btn.className = `cat-btn ${state.selectedCategory === key ? 'active' : ''}`;
+        btn.innerHTML = `<span>${cat.icon}</span><span>${cat.name}</span>`;
+        btn.onclick = () => {
+          state.selectedCategory = key;
+          playTone(540, 0.07);
+          renderCategories();
+        };
+        categoriesGridEl.appendChild(btn);
+      });
+    }
+
+    function updatePillSelection(groupId, activeVal) {
+      const group = document.getElementById(groupId);
+      group.querySelectorAll('.pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === String(activeVal));
+      });
+    }
+
+    function switchScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+    }
+
+    // Start Game Logic
+    function startRound() {
+      if (state.players.length < 3) {
+        alert('أضف 3 لاعبين على الأقل للبدء.');
+        return;
+      }
+
+      if (state.spyCount === 2 && state.players.length < 5) {
+        alert('تحتاج إلى 5 لاعبين على الأقل للعب بجاسوسين.');
+        return;
+      }
+
+      const catObj = CATEGORIES[state.selectedCategory];
+      state.secretWord = catObj.words[Math.floor(Math.random() * catObj.words.length)];
+
+      // Pick random spies
+      const shuffled = [...state.players].sort(() => Math.random() - 0.5);
+      state.spies = shuffled.slice(0, state.spyCount);
+      state.revealIndex = 0;
+
+      playTone(660, 0.15);
+      prepareRevealScreen();
+      switchScreen('revealScreen');
+    }
+
+    function prepareRevealScreen() {
+      const currentPlayer = state.players[state.revealIndex];
+      document.getElementById('revealProgressBadge').textContent = `لاعب ${state.revealIndex + 1} من ${state.players.length}`;
+      document.getElementById('currentRevealName').textContent = currentPlayer;
+      document.getElementById('hiddenStateBox').style.display = 'block';
+      document.getElementById('shownStateBox').style.display = 'none';
+    }
+
+    function revealCurrentRole() {
+      const currentPlayer = state.players[state.revealIndex];
+      const isSpy = state.spies.includes(currentPlayer);
+      const container = document.getElementById('roleCardContainer');
+      const catName = CATEGORIES[state.selectedCategory].name;
+
+      if (isSpy) {
+        playTone(320, 0.2, 'triangle');
+        const otherSpies = state.spies.filter(s => s !== currentPlayer);
+        const partnerNote = otherSpies.length > 0
+          ? `<p style="margin-top:8px; font-size:0.88rem;">شريكك الجاسوس هو: <strong>${otherSpies.join(' و ')}</strong></p>`
+          : '';
+        container.className = 'role-reveal-card role-spy';
+        container.innerHTML = `
+          <div style="font-size: 2rem;">🕵️</div>
+          <div style="font-weight: 800; font-size: 1.25rem; margin-top: 4px;">أنت الجاسوس!</div>
+          <p style="font-size: 0.9rem; margin-top: 6px;">التصنيف: <strong>${catName}</strong></p>
+          <p style="font-size: 0.85rem; margin-top: 4px; color: var(--text-primary);">استمع لأسئلة اللاعبين بذكاء وحاول معرفة الكلمة السرية دون أن تكشف نفسك.</p>
+          ${partnerNote}
+        `;
+      } else {
+        playTone(580, 0.15);
+        container.className = 'role-reveal-card role-citizen';
+        container.innerHTML = `
+          <div style="font-size: 1.8rem;">🛡️</div>
+          <div style="font-size: 0.9rem; font-weight: 700;">أنت مواطن — التصنيف: ${catName}</div>
+          <div class="secret-word">${state.secretWord}</div>
+          <p style="font-size: 0.85rem; color: var(--text-primary);">اسأل أسئلة ذكية لتكتشف من لا يعرف هذه الكلمة!</p>
+        `;
+      }
+
+      document.getElementById('hiddenStateBox').style.display = 'none';
+      document.getElementById('shownStateBox').style.display = 'block';
+    }
+
+    function nextRevealTurn() {
+      playTone(480, 0.08);
+      state.revealIndex++;
+      if (state.revealIndex < state.players.length) {
+        prepareRevealScreen();
+      } else {
+        startDiscussionPhase();
+      }
+    }
+
+    // Discussion & Timer
+    function startDiscussionPhase() {
+      switchScreen('discussionScreen');
+      document.getElementById('activeCategoryBadge').textContent = CATEGORIES[state.selectedCategory].name;
+      const randomStarter = state.players[Math.floor(Math.random() * state.players.length)];
+      document.getElementById('starterPlayerText').innerHTML = `يبدأ السؤال الأول: <strong>${randomStarter}</strong>`;
+      setRandomQuestion();
+
+      state.timerLeft = state.duration;
+      state.isPaused = false;
+      document.getElementById('pauseTimerBtn').textContent = '⏸️ إيقاف مؤقت';
+      updateTimerDisplay();
+
+      clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        if (!state.isPaused && state.timerLeft > 0) {
+          state.timerLeft--;
+          updateTimerDisplay();
+          if (state.timerLeft <= 10 && state.timerLeft > 0) {
+            playTone(750, 0.06);
+          }
+          if (state.timerLeft === 0) {
+            clearInterval(state.timerInterval);
+            playTone(440, 0.4);
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(state.timerLeft / 60).toString().padStart(2, '0');
+      const secs = (state.timerLeft % 60).toString().padStart(2, '0');
+      const clockEl = document.getElementById('timerDisplay');
+      clockEl.textContent = `${mins}:${secs}`;
+      clockEl.classList.toggle('warning', state.timerLeft <= 30);
+    }
+
+    function setRandomQuestion() {
+      const q = SMART_QUESTIONS[Math.floor(Math.random() * SMART_QUESTIONS.length)];
+      document.getElementById('suggestedQuestionText').textContent = q;
+    }
+
+    // Voting Phase
+    function startVotingPhase() {
+      clearInterval(state.timerInterval);
+      state.selectedSuspect = null;
+      document.getElementById('confirmVoteBtn').disabled = true;
+
+      const voteGrid = document.getElementById('voteGrid');
+      voteGrid.innerHTML = '';
+      state.players.forEach(player => {
+        const card = document.createElement('div');
+        card.className = 'vote-card';
+        card.textContent = player;
+        card.onclick = () => {
+          document.querySelectorAll('.vote-card').forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          state.selectedSuspect = player;
+          document.getElementById('confirmVoteBtn').disabled = false;
+          playTone(500, 0.07);
+        };
+        voteGrid.appendChild(card);
+      });
+
+      switchScreen('voteScreen');
+    }
+
+    function evaluateVote() {
+      const caughtSpy = state.spies.includes(state.selectedSuspect);
+      switchScreen('resultScreen');
+
+      if (caughtSpy) {
+        // Give Spy Last Chance to Guess the Word
+        playTone(620, 0.15);
+        document.getElementById('spyGuessCard').style.display = 'block';
+        document.getElementById('finalSummaryCard').style.display = 'none';
+        document.getElementById('spyGuessPrompt').innerHTML =
+          `تم الإمساك بـ <strong>${state.selectedSuspect}</strong>! إذا خمن الكلمة السرية الآن، سيفوز الجاسوس بالجولة:`;
+
+        const wordsPool = [...CATEGORIES[state.selectedCategory].words]
+          .filter(w => w !== state.secretWord)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 7);
+        wordsPool.push(state.secretWord);
+        wordsPool.sort(() => Math.random() - 0.5);
+
+        const guessGrid = document.getElementById('spyGuessGrid');
+        guessGrid.innerHTML = '';
+        wordsPool.forEach(word => {
+          const btn = document.createElement('button');
+          btn.className = 'guess-btn';
+          btn.textContent = word;
+          btn.onclick = () => finalizeRound(true, word === state.secretWord);
+          guessGrid.appendChild(btn);
+        });
+      } else {
+        // Spy escaped completely
+        finalizeRound(false, false);
+      }
+    }
+
+    function finalizeRound(spyWasCaught, spyGuessedWord) {
+      document.getElementById('spyGuessCard').style.display = 'none';
+      document.getElementById('finalSummaryCard').style.display = 'block';
+
+      const headline = document.getElementById('resultHeadline');
+      const subtext = document.getElementById('resultSubtext');
+      const emoji = document.getElementById('resultEmoji');
+
+      if (!spyWasCaught) {
+        playTone(340, 0.25);
+        emoji.textContent = '🕵️';
+        headline.textContent = 'نجح الجاسوس في التمويه!';
+        subtext.textContent = `تم التصويت خطأً ضد (${state.selectedSuspect})، وحصل الجاسوس على +2 نقطة.`;
+        state.spies.forEach(spy => { state.scores[spy] = (state.scores[spy] || 0) + 2; });
+      } else if (spyGuessedWord) {
+        playTone(580, 0.25);
+        emoji.textContent = '🎯';
+        headline.textContent = 'خطف الجاسوس الفوز في اللحظة الأخيرة!';
+        subtext.textContent = 'رغم كشفه، عرف الكلمة السرية الصحيحة وحصل على +2 نقطة.';
+        state.spies.forEach(spy => { state.scores[spy] = (state.scores[spy] || 0) + 2; });
+      } else {
+        playTone(720, 0.25);
+        emoji.textContent = '🎉';
+        headline.textContent = 'انتصر المواطنون!';
+        subtext.textContent = 'تم كشف الجاسوس وفشل في تخمين الكلمة السرية (+1 نقطة لكل مواطن).';
+        state.players.forEach(p => {
+          if (!state.spies.includes(p)) {
+            state.scores[p] = (state.scores[p] || 0) + 1;
+          }
+        });
+      }
+
+      document.getElementById('revealFinalWord').textContent = state.secretWord;
+      document.getElementById('revealFinalSpies').textContent = state.spies.join(' و ');
+      renderScoreboard('roundScoreboard');
+    }
+
+    function renderScoreboard(containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      const sorted = [...state.players].sort((a, b) => (state.scores[b] || 0) - (state.scores[a] || 0));
+      sorted.forEach((player, index) => {
+        const row = document.createElement('div');
+        row.className = 'score-row';
+        row.innerHTML = `
+          <span>${index === 0 ? '👑 ' : ''}${player}</span>
+          <span class="score-points">${state.scores[player] || 0} نقطة</span>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // Modal Helpers
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.remove('open');
+    };
+
+    // Event Listeners
+    function setupEventListeners() {
+      document.getElementById('addPlayerBtn').onclick = () => addPlayer(playerNameInput.value);
+      playerNameInput.addEventListener('keypress', e => {
+        if (e.key === 'Enter') addPlayer(playerNameInput.value);
+      });
+
+      document.getElementById('quickFillBtn').onclick = () => {
+        const available = QUICK_NAMES.filter(n => !state.players.includes(n));
+        if (available.length > 0 && state.players.length < 12) {
+          addPlayer(available[0]);
+        }
+      };
+
+      document.querySelectorAll('#spyCountGroup .pill-btn').forEach(btn => {
+        btn.onclick = () => {
+          state.spyCount = Number(btn.dataset.val);
+          updatePillSelection('spyCountGroup', btn.dataset.val);
+          playTone(500, 0.06);
+        };
+      });
+
+      document.querySelectorAll('#durationGroup .pill-btn').forEach(btn => {
+        btn.onclick = () => {
+          state.duration = Number(btn.dataset.val);
+          updatePillSelection('durationGroup', btn.dataset.val);
+          playTone(500, 0.06);
+        };
+      });
+
+      document.getElementById('startGameBtn').onclick = startRound;
+      document.getElementById('showRoleBtn').onclick = revealCurrentRole;
+      document.getElementById('nextPlayerBtn').onclick = nextRevealTurn;
+
+      document.getElementById('pauseTimerBtn').onclick = () => {
+        state.isPaused = !state.isPaused;
+        document.getElementById('pauseTimerBtn').textContent = state.isPaused ? '▶️ استئناف' : '⏸️ إيقاف مؤقت';
+      };
+
+      document.getElementById('addMinuteBtn').onclick = () => {
+        state.timerLeft += 60;
+        updateTimerDisplay();
+        playTone(580, 0.08);
+      };
+
+      document.getElementById('newQuestionBtn').onclick = () => {
+        setRandomQuestion();
+        playTone(550, 0.07);
+      };
+
+      document.getElementById('goToVoteBtn').onclick = startVotingPhase;
+      document.getElementById('confirmVoteBtn').onclick = evaluateVote;
+      document.getElementById('playAgainBtn').onclick = startRound;
+      document.getElementById('backToSetupBtn').onclick = () => switchScreen('setupScreen');
+
+      document.getElementById('soundToggleBtn').onclick = (e) => {
+        soundEnabled = !soundEnabled;
+        e.currentTarget.textContent = soundEnabled ? '🔊' : '🔇';
+      };
+
+      document.getElementById('rulesModalBtn').onclick = () => {
+        document.getElementById('rulesModal').classList.add('open');
+      };
+
+      document.getElementById('scoresModalBtn').onclick = () => {
+        renderScoreboard('modalScoreList');
+        document.getElementById('scoresModal').classList.add('open');
+      };
+
+      document.getElementById('resetScoresBtn').onclick = () => {
+        Object.keys(state.scores).forEach(k => state.scores[k] = 0);
+        renderScoreboard('modalScoreList');
+      };
+    }
+
+    init();
+  </script>
+</body>
+</html>
